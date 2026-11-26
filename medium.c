@@ -11,6 +11,7 @@
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"
+#include "libpremethod/libpremethod.h"
 
 
 
@@ -35,13 +36,10 @@
 // void simple_push_all_chunks_to_b(Stack * game_stack);
 void start_medium(t_stack * game_stack)
 {
+		if(process_less_than_5(game_stack)){
+				return;
+		}
 
-	if(process_sort_3(game_stack))
-		return;
-	
-
-	// if (game_stack->b)
-	// 	printf("\n test %d\n", game_stack->b->value);
 	
 	int original_size = get_stack_length(game_stack->a);
 	int upper = original_size - 1;
@@ -56,6 +54,8 @@ void start_medium(t_stack * game_stack)
 		push_current_upper_chunk_to_b(game_stack, lower, upper);
 		push_back_to_descending(game_stack, lower, upper);
 		upper = lower;
+
+
 		
 #ifdef DEBUG
 		display_state_output(game_stack);
@@ -63,6 +63,10 @@ void start_medium(t_stack * game_stack)
 		
 
 	}
+
+
+
+
 				return;
 }
 

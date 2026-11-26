@@ -9,6 +9,9 @@
 #include "libft/libft.h"
 #include "libstructutils/libfree.h"
 #include "liboperations/liboperations.h"
+#include "libhardcode/libhardcode.h"
+#include "libpremethod/libpremethod.h"
+#include "push_swap.h"
 
 
 int simple_pb_one_chunk(t_stack * game_stack, int chunk_start, int chunk_end)
@@ -110,5 +113,11 @@ void simple_push_all_chunks_to_b(t_stack * game_stack){
 }
 
 void start_simple(t_stack * game_stack){
-	simple_push_all_chunks_to_b(game_stack);
+		if(process_less_than_5(game_stack)){
+				return;
+		}
+		simple_push_all_chunks_to_b(game_stack);
 }
+		
+
+

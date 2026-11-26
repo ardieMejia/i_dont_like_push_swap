@@ -74,9 +74,12 @@
 
 
 int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length){
-	int i = 0;
+	int i;
 	char * current_string;
 
+	
+
+	i = 0;
 	while(i < length){
 		current_string = snipped_argv[i];
 		while(*current_string){

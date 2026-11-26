@@ -46,4 +46,46 @@ int process_sort_3(t_stack * game_stack){
 	return 1;
 }
 
+int push_current_min_to_b(t_stack * game_stack, int min){
+		if(!game_stack->a)
+				return 0;
+		int min_rank_position = get_index_from_rank(game_stack->a, min);
 
+		int size = get_stack_length(game_stack->a);
+		if (min_rank_position < size/2){
+				while(min_rank_position-- > 0)
+				{						
+						ra(game_stack);
+				}
+		}else{
+				while(min_rank_position++ > size)
+				{						
+						rra(game_stack);
+				}				
+		}
+		pb(game_stack);
+		
+
+		return 1;
+}
+
+int process_sort_4(t_stack * game_stack){
+		if(get_stack_length(game_stack->a) != 4)
+				return 0;
+		
+		push_current_min_to_b(game_stack, 0);
+		process_sort_3(game_stack);
+		pa(game_stack);
+		return 1;
+}
+int process_sort_5(t_stack * game_stack){
+		if(get_stack_length(game_stack->a) != 5)
+				return 0;
+		
+		push_current_min_to_b(game_stack, 0);
+		push_current_min_to_b(game_stack, 1);
+		process_sort_3(game_stack);
+		pa(game_stack);
+		pa(game_stack);
+		return 1;
+}

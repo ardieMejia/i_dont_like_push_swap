@@ -20,6 +20,7 @@
 #include "getters/libgetters.h"
 #include "libft/libft.h"
 #include "libstructutils/libfree.h"
+#include "libpremethod/libpremethod.h"
 #include "push_swap.h"
 
 
@@ -350,6 +351,33 @@ void compute_disorder(t_stack * game_stack){
 
 }
 
+int select_method(t_stack * game_stack){
+		
+		if(game_stack->method == SIMPLE){
+				start_simple(game_stack);
+				return 1;
+
+		}else if(game_stack->method == MEDIUM){
+				start_medium(game_stack);
+				return 1;
+		}
+		else if(game_stack->method == COMPLEX){
+				radix_sort(game_stack);
+				return 1;
+
+		}
+		else if(game_stack->method == ADAPTIVE)
+		{
+				get_method_from_disorder(game_stack);
+				adaptive_start(game_stack);
+				return 1;
+		}
+
+		return 0;
+}
+
+
+
 
 
 int main (int argc, char **argv){
@@ -358,22 +386,18 @@ int main (int argc, char **argv){
 
 
 	t_stack *game_stack;
-	// ft_bzero(&game_stack, sizeof(t_stack));
+	char * filtered_input;
+	int * list_of_numbers;
+
+	filtered_input = NULL;
 	game_stack = init_stack();
 
-	// 	free_game(game_stack);
-	// return 0;
 	game_stack->bench = false;
 	game_stack->adaptive_on = false;
 	game_stack->method = ADAPTIVE;
 
 
-	char * filtered_input = NULL;
-
-	int * list_of_numbers;
-
 	if(argc == 1){
-		// printf("\n no arguments\n");
 		return 0;
 	}
 
@@ -387,64 +411,30 @@ int main (int argc, char **argv){
 		free_game(game_stack);
 		return 1;
 	}
+	printf("still here");
 
-
-	if (argc - number_input_start == 0)
+	if (argc - number_input_start == 0){
+			free_game(game_stack);
 		return 0;
+			
+	}
+
 
 	list_of_numbers = (int * )malloc(sizeof(int) * (argc - number_input_start));
 
 
 	if (!is_all_numbers(argv+number_input_start, &list_of_numbers, argc - number_input_start)){
-				// free(filtered_input);
-	// free(list_of_numbers);
-
-		free_game(game_stack);
 			write(1,"Error\n",6);
-			
-
-	// free_game(game_stack);
-		free(list_of_numbers);
-	// list_of_numbers = NULL;
-		return 1;
-
+			if (argc - number_input_start == 0){
+			return 1;					
+			}
+			free_game(game_stack);
+			free(list_of_numbers);
+			return 1;
 	}
 	fill_game_stack(game_stack, list_of_numbers, argc - number_input_start);
-
-
 	compute_disorder(game_stack);
-	
-
-
-	if(game_stack->method == SIMPLE){
-		// printf("\n simple\n");
-		start_simple(game_stack);
-
-	}else if(game_stack->method == MEDIUM){
-		start_medium(game_stack);
-
-	}
-	else if(game_stack->method == COMPLEX){
-		radix_sort(game_stack);
-		// printf("\n complex\n");
-
-	}
-	else if(game_stack->method == ADAPTIVE)
-	{
-		get_method_from_disorder(game_stack);
-		adaptive_start(game_stack);
-		// printf("\n adaptive\n");
-		// free(filtered_input);
-		// free(list_of_numbers);
-		// list_of_numbers = NULL;
-		// free_game(game_stack);
-		// return 0;
-	}
-	else
-		return 1;
-	
-
-
+	select_method(game_stack);
 	display_stack_operations(game_stack->list_of_operations);
 	if (game_stack->bench)
 			create_display_bench_string(game_stack);
@@ -456,15 +446,10 @@ int main (int argc, char **argv){
 	
 	free(filtered_input);
 	free(list_of_numbers);
-
 	list_of_numbers = NULL;
-
 	free_game(game_stack);
 
-
 	return 0;
-
-
 
 
 }

@@ -66,15 +66,15 @@ int rra(t_stack * game_stack){
 
 	t_blob * temp_last_blob = get_last_blob(game_stack->a);
 	t_blob * temp_next_to_last_blob = get_next_to_last_blob(game_stack->a);
+	temp_next_to_last_blob->next = NULL;
 	temp_last_blob->next = game_stack->a;
 	game_stack->a = temp_last_blob;
-	temp_next_to_last_blob->next = NULL;
 
-	char *temp_list_of_operations = ft_strjoin(game_stack->list_of_operations, "rra\n");
+	game_stack->list_of_operations = ft_strjoin(game_stack->list_of_operations, "rra\n");
 	game_stack->op_count.rra += 1;
-		game_stack->op_count.total += 1;
-	free(game_stack->list_of_operations);
-	game_stack->list_of_operations = temp_list_of_operations;
+	game_stack->op_count.total += 1;
+	// free(game_stack->list_of_operations);
+	// game_stack->list_of_operations = temp_list_of_operations;
 	
 	temp_last_blob = NULL;
 	temp_next_to_last_blob = NULL;

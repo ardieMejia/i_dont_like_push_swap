@@ -18,6 +18,8 @@ t_stack * create_game_stack(int * list_of_numbers, int length);
 
 void radix_sort(t_stack *game_stack);
 int	get_max_bit(int	size);
-
+void get_method_from_disorder(t_stack * game_stack);
+void adaptive_start(t_stack * game_stack);
+int select_method(t_stack * game_stack);
     
 #endif // PUSH_SWAP_H

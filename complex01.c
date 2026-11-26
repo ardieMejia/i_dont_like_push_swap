@@ -6,7 +6,7 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-/*   Updated: 2026/11/01 10:48:32 by jalim            ###   ########.fr       */
+//   Updated: 2026/11/27 21:10:51 by arwan            ###   ########.fr       //
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 #include "libstructutils/libfree.h"
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
+#include "libpremethod/libpremethod.h"
 #include "push_swap.h"
 
 
@@ -68,24 +69,20 @@ static void assign_indexes(t_stack *game_stack)
 
 void radix_sort(t_stack *game_stack)
 {
-	int	size;
 	int	max_bits;
 	int	i;
 	int	j;
 
-	if (!(game_stack -> a) || !((game_stack -> a) ))
-		return ;
 	
+	if(process_less_than_5(game_stack))
+			return;
 	assign_indexes(game_stack);
 	max_bits = get_max_bit(get_stack_length(game_stack->a));
-		// ft_lstsize(game_stack -> a));
-	// size = ft_lstsize(game_stack->a);
-	size = get_stack_length(game_stack->a);
 	i = 0;
 	while (i < max_bits)
 	{
 		j = 0;
-		while (j < size)
+		while (j < get_stack_length(game_stack->a))
 		{
 			if(((game_stack -> a)  -> rank >> i) & 1)
 				ra(game_stack);
