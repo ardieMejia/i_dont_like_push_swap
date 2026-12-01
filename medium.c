@@ -11,7 +11,7 @@
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"
-#include "libpremethod/libpremethod.h"
+// #include "libpremethod/libpremethod.h"
 
 
 

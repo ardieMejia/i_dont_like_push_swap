@@ -10,7 +10,7 @@
 #include "libstructutils/libfree.h"
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
-#include "libpremethod/libpremethod.h"
+
 #include "push_swap.h"
 
 

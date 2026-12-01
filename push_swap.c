@@ -20,7 +20,7 @@
 #include "getters/libgetters.h"
 #include "libft/libft.h"
 #include "libstructutils/libfree.h"
-#include "libpremethod/libpremethod.h"
+#include "libhardcode/libhardcode.h"
 #include "push_swap.h"
 
 

@@ -6,7 +6,7 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-//   Updated: 2026/11/27 21:10:51 by arwan            ###   ########.fr       //
+//   Updated: 2026/12/01 15:15:56 by arwan            ###   ########.fr       //
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@
 #include "libstructutils/libfree.h"
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
-#include "libpremethod/libpremethod.h"
 #include "push_swap.h"
 
 
