@@ -73,11 +73,50 @@
 // }
 
 
+// int contain_duplicates(int ** list_of_numbers, int length){
+// 		int hash[2][length] = {*list_of_numbers, {0}};
+// 		int i = 0;
+// 		while(i < length){				
+// 				printf("looping through arrays %d", hash[0][i]);
+// 				i++;
+// 		}
+// 		return 1;
+// }
+
+int contain_duplicates(int ** list_of_numbers, int length){
+		int duplicate = 0;
+
+		int i = 0;
+		int j = 0;
+		while(i < length){
+				j = 0;
+				duplicate = 0;
+				while(j++ < length){
+						if(i == j){
+								continue;
+						}
+						if ((*list_of_numbers)[i] == (*list_of_numbers)[j])
+								duplicate++;
+				}
+				if(duplicate > 0)
+						return 1;
+				i++;
+		}
+
+		return 0;
+}
+
+
+/*
+  since we chcek ft_isdigit() first that means
+  we should contain_duplicates() afterwards,
+  since we now know it all contains numbers
+*/
 int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length){
 	int i;
 	char * current_string;
 
-	
+
 
 	i = 0;
 	while(i < length){
@@ -91,6 +130,13 @@ int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length){
 		(*list_of_numbers)[i] = ft_atoi(snipped_argv[i]);
 		i++;
 	}
+
+
+	if(contain_duplicates(list_of_numbers, length)){
+			return 0;
+	}
+
+		
 	return 1;
 }
 

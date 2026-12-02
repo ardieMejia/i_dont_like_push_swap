@@ -14,6 +14,10 @@
 // int is_argument_numbers(char ** the_rest, int argc);
 // int is_all_numbers(char ** filtered_input_split, int ** list_of_numbers, int length);
 // int is_all_numbers(char ** filtered_input_split, int ** list_of_numbers, int length);
+
+int contain_duplicates(int ** list_of_numbers, int length);
+
+int get_max_number(int ** list_of_numbers, int length);
 int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length);
 // int is_valid_input(int *argc, char ** arguments, int ** list_of_numbers, t_method *method);
 int is_valid_option_string(t_stack * game_stack, char * flag);
