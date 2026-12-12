@@ -3,13 +3,6 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
-
-// #include <stddef.h>
-
-
-
-/* #include <GL/glew.h> */
-
 #include <string.h>
 
 
@@ -379,81 +372,56 @@ int select_method(t_stack * game_stack){
 }
 
 
-
-
-
-int main (int argc, char **argv){
-
-
-
-
-	t_stack *game_stack;
-	char * filtered_input;
-	int * list_of_numbers;
-
-	filtered_input = NULL;
-	game_stack = init_stack();
-
-	game_stack->bench = false;
-	game_stack->adaptive_on = false;
-	game_stack->method = ADAPTIVE;
-
-
-	if(argc == 1){
-		return 0;
-	}
-
-	list_of_numbers = NULL;
-
-	int number_input_start = 1;
-
-	if(!process_valid_input(game_stack, argc, argv, &number_input_start))
-	{
-		write(1,"Error\n",6);
-		free_game(game_stack);
-		return 1;
-	}
-	printf("still here");
-
-	if (argc - number_input_start == 0){
-			free_game(game_stack);
-		return 0;
-			
-	}
-
-
-	list_of_numbers = (int * )malloc(sizeof(int) * (argc - number_input_start));
-
-
-	if (!is_all_numbers(argv+number_input_start, &list_of_numbers, argc - number_input_start)){
-			write(1,"Error\n",6);
-			if (argc - number_input_start == 0){
-					return 1;					
-			}
-			free_game(game_stack);
-			free(list_of_numbers);
-			return 1;
-	}
-	fill_game_stack(game_stack, list_of_numbers, argc - number_input_start);
+void run_sort(t_stack * game_stack, int *list_of_numbers, int count){
+	fill_game_stack(game_stack, list_of_numbers, count);
 	compute_disorder(game_stack);
 	select_method(game_stack);
 	display_stack_operations(game_stack->list_of_operations);
 	if (game_stack->bench)
 			create_display_bench_string(game_stack);
+		
+}
+
+
+static int	exit_clean(t_stack *game_stack, int *list_of_numbers, int is_error)
+{
+	if (is_error)
+		write(2, "Error\n", 6);
+	free(list_of_numbers);
+	free_game(game_stack);
+	return (is_error);
+}
+
+
+int main (int argc, char **argv){
+	t_stack *game_stack;
+	int * list_of_numbers;
+	int number_input_start ;
+
+	number_input_start = 1;
+
+	if(argc == 1)
+		return 0;
+	
+	game_stack = init_stack();
+	if(!process_valid_input(game_stack, argc, argv, &number_input_start))
+	{
+		write(1,"Error\n",6);
+		return (exit_clean(game_stack, NULL, 1));
+	}
+
+	if (argc - number_input_start == 0)
+			return (exit_clean(game_stack, NULL, 0));
+	list_of_numbers = (int * )malloc(sizeof(int) * (argc - number_input_start));
+	if (!is_all_numbers(argv+number_input_start, &list_of_numbers, argc - number_input_start))
+			return (exit_clean(game_stack, list_of_numbers, 1));
+	run_sort(game_stack, list_of_numbers, argc - number_input_start);
 
 	#ifdef DEBUG
 	display_state_output(game_stack);
 	#endif
 
-	
-	free(filtered_input);
-	free(list_of_numbers);
-	list_of_numbers = NULL;
-	free_game(game_stack);
-
-	return 0;
-
-
+	return (exit_clean(game_stack, list_of_numbers, 0));
 }
 
 

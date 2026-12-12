@@ -11,6 +11,9 @@
 
 t_stack * init_stack(){
 	t_stack * game_stack = ft_calloc(1, sizeof(t_stack));
+	game_stack->bench = false;
+	game_stack->adaptive_on = false;
+	game_stack->method = ADAPTIVE;
 	return game_stack;
 }
 	
