@@ -1,7 +1,7 @@
 TARGET=libprintutils.a
 CC=gcc
 
-OBJECTS=libprintop.c 
+OBJECTS=libprintbench.o
 
 $(TARGET): $(OBJECTS)
 	ar rc $(TARGET) $(OBJECTS)
