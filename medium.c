@@ -36,38 +36,31 @@
 // void simple_push_all_chunks_to_b(Stack * game_stack);
 void start_medium(t_stack * game_stack)
 {
-		if(process_less_than_5(game_stack)){
+		if(process_less_than_5(game_stack))
 				return;
-		}
-
+		if(process_less_than_3(game_stack))
+				return;
 	
-	int original_size = get_stack_length(game_stack->a);
-	int upper = original_size - 1;
-	int lower;
-	int number_of_buckets = get_less_than_sqrt(upper) / 2;
-	// TODO: use this one instead
-	// int chunk_size = (original_size + number_of_buckets) / number_of_buckets;
-	int chunk_size = (original_size + number_of_buckets - 1) / number_of_buckets;
+		int upper = get_stack_length(game_stack->a) - 1;
+		int lower;
+		int number_of_buckets = get_less_than_sqrt(upper) / 2;
+		int chunk_size = (get_stack_length(game_stack->a) + number_of_buckets - 1) / number_of_buckets;
 	
-	while(upper > 0){
-		lower = upper - chunk_size;
-		push_current_upper_chunk_to_b(game_stack, lower, upper);
-		push_back_to_descending(game_stack, lower, upper);
-		upper = lower;
-
-
+		while(upper > 0){
+				lower = upper - chunk_size;
+				push_current_upper_chunk_to_b(game_stack, lower, upper);
+				push_back_to_descending(game_stack, lower, upper);
+				upper = lower;
 		
 #ifdef DEBUG
-		display_state_output(game_stack);
+				display_state_output(game_stack);
 #endif
-		
-
-	}
+		}
 
 
 
 
-				return;
+		return;
 }
 
 

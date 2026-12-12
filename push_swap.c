@@ -282,10 +282,9 @@ void fill_rank(t_stack * game_stack)
 void fill_game_stack(t_stack * game_stack, int * list_of_numbers, int length)
 
 {
-	// t_stack *game_stack;
-		
-	// game_stack = init_stack();
-	game_stack->list_of_operations = NULL;
+
+	// game_stack->list_of_operations = NULL;
+	game_stack->list_of_operations = ft_strdup("");
 	fill_stack_values(game_stack, list_of_numbers, length);
 
 	// fill_latest_cost(game_stack);
@@ -323,11 +322,18 @@ void adaptive_start(t_stack * game_stack){
 
 
 void compute_disorder(t_stack * game_stack){
-	int mistakes = 0;
-	int total_pairs = 0;
-	int i = 0;
-	int j = 0;
-	int size = get_stack_length(game_stack->a);
+	int mistakes;
+	int total_pairs;
+	int i;
+	int j;
+	int size;
+	
+	mistakes = 0;
+	total_pairs = 0;
+	i = 0;
+	j = 0;
+	size = get_stack_length(game_stack->a);
+	
 	while(i < size - 1){
 		j = i;
                 while (j < size - 1) {
@@ -339,14 +345,10 @@ void compute_disorder(t_stack * game_stack){
                 }
                 i++;
         }
-	// *method =  SIMPLE;
-
-	// int dividend = 3;
-	// int divisor = 2;
-	// float answer = (float)dividend / (float)divisor;
-
 
 	game_stack->computed_disorder = (float)mistakes/(float)total_pairs;
+	if (size == 1) 
+			game_stack->computed_disorder = 0.0;
 
 
 }
@@ -426,7 +428,7 @@ int main (int argc, char **argv){
 	if (!is_all_numbers(argv+number_input_start, &list_of_numbers, argc - number_input_start)){
 			write(1,"Error\n",6);
 			if (argc - number_input_start == 0){
-			return 1;					
+					return 1;					
 			}
 			free_game(game_stack);
 			free(list_of_numbers);

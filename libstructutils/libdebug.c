@@ -48,6 +48,8 @@ void display_state_output(t_stack * game_stack)
 			value_b = ft_strdup(" ");
 
 		printf("%s | %s\n", value_a, value_b);
+		free(value_a);
+		free(value_b);
 		i++;
 	}
 }

@@ -26,4 +26,17 @@ int process_less_than_5(t_stack * game_stack) {
 		return 0;
 }
 
+int process_less_than_3(t_stack * game_stack) {
+		
+		if(get_stack_length(game_stack->a) == 2){
+				if(game_stack->a->value > game_stack->a->next->value)
+						sa(game_stack);
+				return 1;
+		}
+		if(get_stack_length(game_stack->a) == 1){
+				return 1 ;
+		}
+		return 0;
+}
+
 

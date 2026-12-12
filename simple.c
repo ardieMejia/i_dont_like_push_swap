@@ -116,6 +116,8 @@ void start_simple(t_stack * game_stack){
 		if(process_less_than_5(game_stack)){
 				return;
 		}
+		if(process_less_than_3(game_stack))
+				return;
 		simple_push_all_chunks_to_b(game_stack);
 }
 		
