@@ -1,3 +1,15 @@
+/******************************************************************************/
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   libfree.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 16:24:16 by arwan             #+#    #+#             */
+/*   Updated: 2026/12/12 16:24:54 by arwan            ###   ########.fr       */
+/*                                                                            */
+/******************************************************************************/
+
 #include "../libft/libft.h"
 #include "libfillstruct.h"
 #include "libfilterinput.h"
@@ -6,40 +18,44 @@
 #include <stdio.h>
 #include "../getters/libgetters.h"
 
-void free_split_string(char ** split_string){
-	int i = 0;
-	if(split_string){
-		while(split_string[i]){
+void	free_split_string(char **split_string)
+{
+	int	i;
+
+	i = 0;
+	if (split_string)
+	{
+		while (split_string[i])
+		{
 			free(split_string[i]);
 			i++;
 		}
 	}
-
 	free(split_string);
 }
 
-void free_game(t_stack *game_stack){
-	t_blob * tracker = game_stack->a;
-	t_blob * current = game_stack->a;
-	
-	while(tracker){
-		tracker=current->next;
+void	free_game(t_stack *game_stack)
+{
+	t_blob	*tracker;
+	t_blob	*current;
+
+	tracker = game_stack->a;
+	current = game_stack->a;
+	while (tracker)
+	{
+		tracker = current->next;
 		free(current);
-		current=tracker;
+		current = tracker;
 	}
-	
 	tracker = game_stack->b;
 	current = game_stack->b;
-	
-	while(tracker){
-		tracker=current->next;
+	while (tracker)
+	{
+		tracker = current->next;
 		free(current);
-		current=tracker;
+		current = tracker;
 	}
-
 	free(game_stack->list_of_operations);
-
 	free(game_stack);
-	game_stack=NULL;
-	
+	game_stack = NULL;
 }

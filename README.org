@@ -467,4 +467,6 @@ This can help organize B so that pushing the largest values back to A becomes mo
 
 
 #+end_src
-
+* call graph in main()
+** main()-> run_sort() -> fill_game_stack()->fill_rank() -> base_swap()
+** main() -> run_sort create_display_bench_string() ->  assemble_string() ->  count_assemble_operations_1() 

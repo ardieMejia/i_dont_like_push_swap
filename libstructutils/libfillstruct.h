@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   libfillstruct.h                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/12 16:19:01 by arwan             #+#    #+#             */
+/*   Updated: 2026/12/12 20:29:58 by arwan            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef LIBFILLSTRUCT_H
 
 #define LIBFILLSTRUCT_H
 
 #include <stdbool.h>
-
 
 typedef enum  s_method{
     SIMPLE,
@@ -29,10 +40,6 @@ typedef struct  s_op_count{
 
 } t_op_count;
 
-
-
-
-
 typedef struct s_blob
 {
     int value;
@@ -41,7 +48,6 @@ typedef struct s_blob
     struct s_blob * prev;
 
 }t_blob;
-
 
 typedef struct s_stack
 {
@@ -56,13 +62,10 @@ typedef struct s_stack
 }t_stack;
 
 t_stack * init_stack();
-    
 
 void fill_stack_values(t_stack* game_stack, int * list_of_numbers, int list_of_numbers_length );
-
-
-
-
-
+void	fill_game_stack(t_stack *game_stack, int *list_of_numbers, int length);
+void	base_swap(int *a, int *b);
+void	fill_rank(t_stack *game_stack);
 
 #endif // LIBFILLSTRUCT_H
