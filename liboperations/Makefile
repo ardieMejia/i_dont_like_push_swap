@@ -1,6 +1,6 @@
 TARGET=liboperations.a
 CC=gcc
-OBJECTS=liboperations.o
+OBJECTS=liboperations1.o liboperations2.o
 
 $(TARGET): $(OBJECTS)
 	ar rc $(TARGET) $(OBJECTS)

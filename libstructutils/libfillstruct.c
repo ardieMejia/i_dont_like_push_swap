@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   libfillstruct.c                                    :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:17:47 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 21:06:14 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 10:49:47 by arwan            ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -29,37 +29,44 @@ t_stack	*init_stack(void)
 	return (game_stack);
 }
 
+
+t_blob	*new_node(int num){
+	t_blob	*new_node;
+
+	/* new_node = (t_list *)malloc(sizeof(t_list)); */
+	new_node = malloc(sizeof(t_blob));
+	if (!new_node)
+		return (NULL);
+	new_node->value = num;
+	new_node->rank = num;
+	new_node->next = NULL;
+	return (new_node);		
+}
+
 void	fill_stack_values(t_stack *game_stack, int *list_of_numbers,
 		int list_of_numbers_length)
 {
 	int		i;
-	t_blob	*current_pointer;
 	t_blob	*tracking_pointer;
 
-	i = 0;
-	current_pointer = NULL;
-	tracking_pointer = NULL;
 	game_stack->a = NULL;
 	game_stack->b = NULL;
+	if (list_of_numbers_length <= 0)
+		return;
+	game_stack->a = new_node(list_of_numbers[0]);
+	tracking_pointer = game_stack->a;
+	i = 1;
 	while (i < list_of_numbers_length)
 	{
-		current_pointer = malloc(sizeof(t_blob));
-		current_pointer->value = list_of_numbers[i];
-		current_pointer->rank = list_of_numbers[i];
-		current_pointer->next = NULL;
-		if (game_stack->a == NULL)
-		{
-			game_stack->a = current_pointer;
-			tracking_pointer = current_pointer;
-		}
-		else
-		{
-			tracking_pointer->next = current_pointer;
-			tracking_pointer = tracking_pointer->next;
-		}
+		tracking_pointer->next = new_node(list_of_numbers[i]);
+		tracking_pointer = tracking_pointer->next;
 		i++;
 	}
+	tracking_pointer = NULL;
 }
+
+
+
 
 
 void	fill_game_stack(t_stack *game_stack, int *list_of_numbers, int length)
@@ -80,17 +87,35 @@ void	base_swap(int *a, int *b)
 	*b = temp;
 }
 
+static void	sort_temp_array(t_stack *game_stack, int size, int temp_array[]){
+	int i;
+	int j;
+	
+	i = 0;
+	j = 0;
+	while (i < size)
+	{
+		j = i;
+		while (j < size)
+		{
+			if (temp_array[i] > temp_array[j])
+				base_swap(&(temp_array[i]), &(temp_array[j]));
+			j++;
+		}
+		i++;
+	}	
+}
 
 void	fill_rank(t_stack *game_stack)
 {
-	int		stack_a_length;
+	int		size;
 	int		i;
 	int		j;
 	int		*temp_array;
 	t_blob	*current;
 
-	stack_a_length = get_stack_length(game_stack->a);
-	temp_array = malloc(sizeof(int) * stack_a_length);
+	size = get_stack_length(game_stack->a);
+	temp_array = malloc(sizeof(int) * size);
 	i = 0;
 	current = game_stack->a;
 	while (current)
@@ -99,23 +124,20 @@ void	fill_rank(t_stack *game_stack)
 		current = current->next;
 		i++;
 	}
-	i = 0;
-	j = 0;
-	while (i < stack_a_length)
-	{
-		j = i;
-		while (j < stack_a_length)
-		{
-			if (temp_array[i] > temp_array[j])
-				base_swap(&(temp_array[i]), &(temp_array[j]));
-			j++;
-		}
-		i++;
-	}
+	sort_temp_array(game_stack, size, temp_array);
+	fill_rank_inner(game_stack, size, temp_array);
+	free(temp_array);
+}
+
+void	fill_rank_inner(t_stack *game_stack, int size, int *temp_array){
+	int		i;
+	int		j;
+	t_blob	*current;
+
 	i = 0;
 	j = 0;
 	current = game_stack->a;
-	while (i < stack_a_length)
+	while (i < size)
 	{
 		current = game_stack->a;
 		while (current)
@@ -126,5 +148,4 @@ void	fill_rank(t_stack *game_stack)
 		}
 		i++;
 	}
-	free(temp_array);
 }

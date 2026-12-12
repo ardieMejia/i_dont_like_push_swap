@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   libprintbench1.c                                   :+:      :+:    :+:   */
@@ -6,10 +6,9 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:09:04 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 22:09:06 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/12 23:39:59 by arwan            ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
-
+/* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -18,8 +17,6 @@
 #include "../libstructutils/libfillstruct.h"
 #include "../libstructutils/libfree.h"
 #include "libprintutils.h"
-
-
 
 void	create_display_bench_string(t_stack *game_stack)
 {
@@ -82,7 +79,6 @@ char	*bench_method_string_2(t_stack *game_stack)
 	return (return_string);
 }
 
-
 void	assemble_3_first_string(t_stack *game_stack, char **bs)
 {
 	char	*cd;
@@ -104,15 +100,11 @@ void	assemble_3_first_string(t_stack *game_stack, char **bs)
 	free(s_bench2);
 }
 
-
-
-
-
 void	assemble_string(t_stack *game_stack, char **bs)
 {
 	char	*bench_str;
 
-    bench_str = ft_strdup("");
+	bench_str = ft_strdup("");
 	assemble_3_first_string(game_stack, bs);
 	count_assemble_operations_1(game_stack, &bench_str);
 	*bs = ft_strjoin(ft_strjoin(*bs, "\n[bench] "), bench_str);

@@ -1,7 +1,8 @@
 TARGET=libhardcode.a
 CC=gcc
 OBJECTS=libhardcode1.o \
-libhardcode2.o
+libhardcode2.o \
+libhardcode3.o
 
 $(TARGET): $(OBJECTS)
 	ar rc $(TARGET) $(OBJECTS)

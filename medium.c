@@ -1,4 +1,4 @@
-/******************************************************************************/
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
@@ -6,9 +6,9 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:26:17 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 16:26:49 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 07:19:16 by arwan            ###   ########.fr       */
 /*                                                                            */
-/******************************************************************************/
+/* ************************************************************************** */
 
 #include <stdio.h>
 #include <unistd.h>
@@ -45,9 +45,6 @@ void	start_medium(t_stack *game_stack)
 		push_current_upper_chunk_to_b(game_stack, lower, upper);
 		push_back_to_descending(game_stack, lower, upper);
 		upper = lower;
-#ifdef DEBUG
-		display_state_output(game_stack);
-#endif
 	}
 	return ;
 }

@@ -8,7 +8,7 @@ $(TARGET): subdir
 
 debug: subdir
 	# $(CC) -g -m64 -DDEBUG push_swap.c simple/simple.c medium/medium.c -Lgetters -lgetters -Llibstructutils -lstructutils -Llibft -lft -Lliboperations -loperations -Werror -Wall -Wextra -o push_swap
-	$(CC) -g -m64 -DDEBUG $(SRCS) -Lgetters -lgetters -Llibstructutils -lstructutils -Llibhardcode -lhardcode -Lliboperations -loperations -Llibft -lft -Werror -Wall -Wextra -o push_swap
+	$(CC) -g -m64 -DDEBUG $(SRCS) -Llibprintutils -lprintutils -Lgetters -lgetters -Llibstructutils -lstructutils -Llibhardcode -lhardcode -Lliboperations -loperations -Llibft -lft -Werror -Wall -Wextra -o push_swap
 
 
 subdir:

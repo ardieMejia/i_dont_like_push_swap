@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:19:01 by arwan             #+#    #+#             */
-//   Updated: 2026/12/12 20:52:20 by arwan            ###   ########.fr       //
+//   Updated: 2026/12/13 10:47:58 by arwan            ###   ########.fr       //
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,11 @@ typedef struct s_stack
 
 t_stack * init_stack();
 
+t_blob	*new_node(int num);
 void fill_stack_values(t_stack* game_stack, int * list_of_numbers, int list_of_numbers_length );
 void	fill_game_stack(t_stack *game_stack, int *list_of_numbers, int length);
 void	base_swap(int *a, int *b);
 void	fill_rank(t_stack *game_stack);
+void	fill_rank_inner(t_stack *game_stack, int size, int *temp_array);
 
 #endif // LIBFILLSTRUCT_H

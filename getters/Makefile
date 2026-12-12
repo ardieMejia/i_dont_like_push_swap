@@ -1,6 +1,6 @@
 TARGET=libgetters.a
 CC=gcc
-OBJECTS=libgetters.o
+OBJECTS=libgetters1.o libgetters2.o
 
 $(TARGET): $(OBJECTS)
 	ar rc $(TARGET) $(OBJECTS)
