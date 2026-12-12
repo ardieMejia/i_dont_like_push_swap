@@ -6,7 +6,7 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-//   Updated: 2026/12/12 10:00:03 by arwan            ###   ########.fr       //
+//   Updated: 2026/12/12 10:29:05 by arwan            ###   ########.fr       //
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,22 +66,10 @@ static void assign_indexes(t_stack *game_stack)
 	}
 }
 
-void radix_sort(t_stack *game_stack)
-{
-	int	max_bits;
-	int	i;
-	int	j;
-	int	size;
 
-	size = get_stack_length(game_stack->a);
-	
-	if(process_less_than_5(game_stack))
-			return;
-	assign_indexes(game_stack);
-	max_bits = get_max_bit(size);
-	i = 0;
-	while (i < max_bits)
-	{
+void sort_by_bit(t_stack *game_stack, int i, int size){
+		int	j;
+
 		j = 0;
 		while (j < size)
 		{
@@ -93,6 +81,26 @@ void radix_sort(t_stack *game_stack)
 		}
 		while ((game_stack -> b) )
 			pa(game_stack);
-		i++;
+}
+
+
+
+void radix_sort(t_stack *game_stack)
+{
+	int	max_bits;
+	int	i;
+	int	size;
+
+	size = get_stack_length(game_stack->a);
+	
+	if(process_less_than_5(game_stack))
+			return;
+	assign_indexes(game_stack);
+	max_bits = get_max_bit(size);
+	i = 0;
+	while (i < max_bits)
+	{
+			sort_by_bit(game_stack, i, size);
+			i++;
 	}
 }
