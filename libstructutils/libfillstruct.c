@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:17:47 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 20:52:13 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/12 21:06:14 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -28,6 +28,39 @@ t_stack	*init_stack(void)
 	game_stack->method = ADAPTIVE;
 	return (game_stack);
 }
+
+void	fill_stack_values(t_stack *game_stack, int *list_of_numbers,
+		int list_of_numbers_length)
+{
+	int		i;
+	t_blob	*current_pointer;
+	t_blob	*tracking_pointer;
+
+	i = 0;
+	current_pointer = NULL;
+	tracking_pointer = NULL;
+	game_stack->a = NULL;
+	game_stack->b = NULL;
+	while (i < list_of_numbers_length)
+	{
+		current_pointer = malloc(sizeof(t_blob));
+		current_pointer->value = list_of_numbers[i];
+		current_pointer->rank = list_of_numbers[i];
+		current_pointer->next = NULL;
+		if (game_stack->a == NULL)
+		{
+			game_stack->a = current_pointer;
+			tracking_pointer = current_pointer;
+		}
+		else
+		{
+			tracking_pointer->next = current_pointer;
+			tracking_pointer = tracking_pointer->next;
+		}
+		i++;
+	}
+}
+
 
 void	fill_game_stack(t_stack *game_stack, int *list_of_numbers, int length)
 

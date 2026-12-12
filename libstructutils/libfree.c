@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:24:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 16:24:54 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/12 20:56:48 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -58,4 +58,13 @@ void	free_game(t_stack *game_stack)
 	free(game_stack->list_of_operations);
 	free(game_stack);
 	game_stack = NULL;
+}
+
+int	exit_clean(t_stack *game_stack, int *list_of_numbers, int is_error)
+{
+	if (is_error)
+		write(2, "Error\n", 6);
+	free(list_of_numbers);
+	free_game(game_stack);
+	return (is_error);
 }

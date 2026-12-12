@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:02:22 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 20:52:13 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/12 21:07:20 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -24,7 +24,7 @@
 #include "push_swap.h"
 
 
-void	count_assemble_operations_1(t_stack *game_stack, char **bench_op_string)
+void	count_assemble_operations_1(t_stack *game_stack, char **bench_str)
 {
 	char	*sa;
 	char	*sb;
@@ -37,17 +37,17 @@ void	count_assemble_operations_1(t_stack *game_stack, char **bench_op_string)
 	ss = ft_itoa(game_stack->op_count.ss);
 	pa = ft_itoa(game_stack->op_count.pa);
 	pb = ft_itoa(game_stack->op_count.pb);
-	*bench_op_string = ft_strjoin(*bench_op_string, " sa: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, sa);
-	*bench_op_string = ft_strjoin(*bench_op_string, " sb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, sb);
-	*bench_op_string = ft_strjoin(*bench_op_string, " ss: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, ss);
-	*bench_op_string = ft_strjoin(*bench_op_string, " pa: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, pa);
-	*bench_op_string = ft_strjoin(*bench_op_string, " pb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, pb);
-	*bench_op_string = ft_strjoin(*bench_op_string, "\n");
+	*bench_str = ft_strjoin(*bench_str, " sa: ");
+	*bench_str = ft_strjoin(*bench_str, sa);
+	*bench_str = ft_strjoin(*bench_str, " sb: ");
+	*bench_str = ft_strjoin(*bench_str, sb);
+	*bench_str = ft_strjoin(*bench_str, " ss: ");
+	*bench_str = ft_strjoin(*bench_str, ss);
+	*bench_str = ft_strjoin(*bench_str, " pa: ");
+	*bench_str = ft_strjoin(*bench_str, pa);
+	*bench_str = ft_strjoin(*bench_str, " pb: ");
+	*bench_str = ft_strjoin(*bench_str, pb);
+	*bench_str = ft_strjoin(*bench_str, "\n");
 	free(sa);
 	free(sb);
 	free(ss);
@@ -55,7 +55,7 @@ void	count_assemble_operations_1(t_stack *game_stack, char **bench_op_string)
 	free(pb);
 }
 
-void	count_assemble_operations_2(t_stack *game_stack, char **bench_op_string)
+void	count_assemble_operations_2(t_stack *game_stack, char **bench_str)
 {
 	char	*ra;
 	char	*rb;
@@ -66,31 +66,31 @@ void	count_assemble_operations_2(t_stack *game_stack, char **bench_op_string)
 	rb = ft_itoa(game_stack->op_count.rb);
 	rr = ft_itoa(game_stack->op_count.rr);
 	rra = ft_itoa(game_stack->op_count.rra);
-	*bench_op_string = ft_strjoin(*bench_op_string, " ra: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, ra);
-	*bench_op_string = ft_strjoin(*bench_op_string, " rb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rb);
-	*bench_op_string = ft_strjoin(*bench_op_string, " rr: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rr);
-	*bench_op_string = ft_strjoin(*bench_op_string, " rra: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rra);
+	*bench_str = ft_strjoin(*bench_str, " ra: ");
+	*bench_str = ft_strjoin(*bench_str, ra);
+	*bench_str = ft_strjoin(*bench_str, " rb: ");
+	*bench_str = ft_strjoin(*bench_str, rb);
+	*bench_str = ft_strjoin(*bench_str, " rr: ");
+	*bench_str = ft_strjoin(*bench_str, rr);
+	*bench_str = ft_strjoin(*bench_str, " rra: ");
+	*bench_str = ft_strjoin(*bench_str, rra);
 	free(ra);
 	free(rb);
 	free(rr);
 	free(rra);
 }
-void	count_assemble_operations_3(t_stack *game_stack, char **bench_op_string)
+void	count_assemble_operations_3(t_stack *game_stack, char **bench_str)
 {
 	char	*rrb;
 	char	*rrr;
 
 	rrb = ft_itoa(game_stack->op_count.rrb);
 	rrr = ft_itoa(game_stack->op_count.rrr);
-	*bench_op_string = ft_strjoin(*bench_op_string, " rrb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rrb);
-	*bench_op_string = ft_strjoin(*bench_op_string, " rrr: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rrr);
-	*bench_op_string = ft_strjoin(*bench_op_string, "\n");
+	*bench_str = ft_strjoin(*bench_str, " rrb: ");
+	*bench_str = ft_strjoin(*bench_str, rrb);
+	*bench_str = ft_strjoin(*bench_str, " rrr: ");
+	*bench_str = ft_strjoin(*bench_str, rrr);
+	*bench_str = ft_strjoin(*bench_str, "\n");
 	free(rrb);
 	free(rrr);
 }
@@ -169,18 +169,18 @@ void	assemble_3_first_string(t_stack *game_stack, char **bs)
 
 void	assemble_string(t_stack *game_stack, char **bs)
 {
-	char	*bench_op_string;
+	char	*bench_str;
 
-	bench_op_string = ft_strdup("");
+    bench_str = ft_strdup("");
 	assemble_3_first_string(game_stack, bs);
-	count_assemble_operations_1(game_stack, &bench_op_string);
-	*bs = ft_strjoin(ft_strjoin(*bs, "\n[bench] "), bench_op_string);
-	free(bench_op_string);
-	bench_op_string = ft_strdup("");
-	count_assemble_operations_2(game_stack, &bench_op_string);
-	count_assemble_operations_3(game_stack, &bench_op_string);
-	*bs = ft_strjoin(ft_strjoin(*bs, "[bench] "), bench_op_string);
-	free(bench_op_string);
+	count_assemble_operations_1(game_stack, &bench_str);
+	*bs = ft_strjoin(ft_strjoin(*bs, "\n[bench] "), bench_str);
+	free(bench_str);
+	bench_str = ft_strdup("");
+	count_assemble_operations_2(game_stack, &bench_str);
+	count_assemble_operations_3(game_stack, &bench_str);
+	*bs = ft_strjoin(ft_strjoin(*bs, "[bench] "), bench_str);
+	free(bench_str);
 }
 
 void	create_display_bench_string(t_stack *game_stack)
@@ -196,39 +196,6 @@ void	create_display_bench_string(t_stack *game_stack)
 void	display_stack_operations(char *list_of_operations)
 {
 	write(1, list_of_operations, ft_strlen(list_of_operations));
-}
-
-
-void	fill_stack_values(t_stack *game_stack, int *list_of_numbers,
-		int list_of_numbers_length)
-{
-	int		i;
-	t_blob	*current_pointer;
-	t_blob	*tracking_pointer;
-
-	i = 0;
-	current_pointer = NULL;
-	tracking_pointer = NULL;
-	game_stack->a = NULL;
-	game_stack->b = NULL;
-	while (i < list_of_numbers_length)
-	{
-		current_pointer = malloc(sizeof(t_blob));
-		current_pointer->value = list_of_numbers[i];
-		current_pointer->rank = list_of_numbers[i];
-		current_pointer->next = NULL;
-		if (game_stack->a == NULL)
-		{
-			game_stack->a = current_pointer;
-			tracking_pointer = current_pointer;
-		}
-		else
-		{
-			tracking_pointer->next = current_pointer;
-			tracking_pointer = tracking_pointer->next;
-		}
-		i++;
-	}
 }
 
 
@@ -331,14 +298,7 @@ void	run_sort(t_stack *game_stack, int *list_of_numbers, int count)
 		create_display_bench_string(game_stack);
 }
 
-static int	exit_clean(t_stack *game_stack, int *list_of_numbers, int is_error)
-{
-	if (is_error)
-		write(2, "Error\n", 6);
-	free(list_of_numbers);
-	free_game(game_stack);
-	return (is_error);
-}
+
 
 int	main(int argc, char **argv)
 {
