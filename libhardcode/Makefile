@@ -13,14 +13,5 @@ $(OBJECTS): %.o: %.c
 
 
 
-
-
-
-
-
-
-# Note: all.c does not use this rule because Make prioritizes more specific matches when there is more than one match.
-
-
 clean:
 	rm -f  *.o *.a

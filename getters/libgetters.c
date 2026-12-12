@@ -4,9 +4,6 @@
 #include "../libstructutils/libfilterinput.h"
 #include "libgetters.h"
 
-
-
-
 int get_stack_length(t_blob * stack){
 	int i = 0;
 	while(stack){
@@ -25,32 +22,6 @@ t_blob * get_closest_candidate_from_A(t_blob * a, int rank_from_b){
 	}
 	return closest_candidate;
 }
-
-// int get_lowest_cost(t_stack * game_stack, t_blob* candidate_from_A, t_blob* candidate_from_B)
-// {
-// 	// game_stack->a->value = 4;
-// 	// amount_to_calculate = 4;
-// 	// printf("\n amount to cauflate %d\n", amount_to_calculate);
-// 	// return 99;
-// 	fill_latest_cost(game_stack);
-// 	int i = 0;
-// 	int combined_cost = 0;
-// 	int lowest_total_cost = INT_MAX;
-// 	int offset_to_search = get_stack_length(game_stack->b)/2;
-// 	t_blob * current_tracker = game_stack->b;
-// 	int rank_lowest_cost_from_B = current_tracker->rank;
-// 	while(i < offset_to_search && !current_tracker){
-// 		candidate_from_A = get_closest_candidate_from_A(game_stack->a, current_tracker->rank);
-// 		combined_cost = candidate_from_A->cost + current_tracker->cost;
-// 		if (combined_cost < lowest_total_cost)
-// 			candidate_from_B = current_tracker;
-// 		current_tracker = current_tracker->next;
-// 		i++;
-// 	}
-
-
-// }
-
 
 t_blob * get_last_blob(t_blob * stack){
 

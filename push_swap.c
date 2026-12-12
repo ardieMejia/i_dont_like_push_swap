@@ -1,12 +1,7 @@
-
- 
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
-
-
-
 #include "libstructutils/libfillstruct.h"
 #include "libstructutils/libfilterinput.h"
 #include "libstructutils/libdebug.h"
@@ -30,7 +25,6 @@ void base_swap(int * a, int * b){
 
 
 void count_assemble_operations_1(t_stack * game_stack, char ** bench_op_string){
-
 		char * sa = ft_itoa(game_stack->op_count.sa);
 		char * sb =	ft_itoa(game_stack->op_count.sb);
 		char * ss = ft_itoa(game_stack->op_count.ss);
@@ -39,34 +33,30 @@ void count_assemble_operations_1(t_stack * game_stack, char ** bench_op_string){
 
 	
 	
-	*bench_op_string = ft_strjoin(*bench_op_string, " sa: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, sa);
-	*bench_op_string = ft_strjoin(*bench_op_string, " sb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, sb);
-	*bench_op_string = ft_strjoin(*bench_op_string, " ss: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, ss);
-	*bench_op_string = ft_strjoin(*bench_op_string, " pa: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, pa);
-	*bench_op_string = ft_strjoin(*bench_op_string, " pb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, pb);
-	*bench_op_string = ft_strjoin(*bench_op_string, "\n");
-	free(sa);
-	free(sb);
-	free(ss);
-	free(pa);
-	free(pb);
-
-	
+		*bench_op_string = ft_strjoin(*bench_op_string, " sa: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, sa);
+		*bench_op_string = ft_strjoin(*bench_op_string, " sb: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, sb);
+		*bench_op_string = ft_strjoin(*bench_op_string, " ss: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, ss);
+		*bench_op_string = ft_strjoin(*bench_op_string, " pa: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, pa);
+		*bench_op_string = ft_strjoin(*bench_op_string, " pb: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, pb);
+		*bench_op_string = ft_strjoin(*bench_op_string, "\n");
+		free(sa);
+		free(sb);
+		free(ss);
+		free(pa);
+		free(pb);
 }
 
 void count_assemble_operations_2(t_stack * game_stack, char ** bench_op_string){
-		
 		char * ra = ft_itoa(game_stack->op_count.ra);
 		char * rb = ft_itoa(game_stack->op_count.rb);
 		char * rr = ft_itoa(game_stack->op_count.rr);
 		char * rra = ft_itoa(game_stack->op_count.rra);
 
-			
 		*bench_op_string = ft_strjoin(*bench_op_string, " ra: ");
 		*bench_op_string = ft_strjoin(*bench_op_string, ra );
 		*bench_op_string = ft_strjoin(*bench_op_string, " rb: ");
@@ -75,31 +65,27 @@ void count_assemble_operations_2(t_stack * game_stack, char ** bench_op_string){
 		*bench_op_string = ft_strjoin(*bench_op_string, rr );
 		*bench_op_string = ft_strjoin(*bench_op_string, " rra: ");
 		*bench_op_string = ft_strjoin(*bench_op_string, rra );
-
-
-
 		free(ra);
 		free(rb);
 		free(rr);
 		free(rra);
-
 }
 void count_assemble_operations_3(t_stack * game_stack, char ** bench_op_string){
 		
 		char * rrb = ft_itoa(game_stack->op_count.rrb);
 		char * rrr = ft_itoa(game_stack->op_count.rrr);
 			
-	*bench_op_string = ft_strjoin(*bench_op_string, " rrb: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rrb );
-	*bench_op_string = ft_strjoin(*bench_op_string, " rrr: ");
-	*bench_op_string = ft_strjoin(*bench_op_string, rrr );
-	*bench_op_string = ft_strjoin(*bench_op_string, "\n" );
+		*bench_op_string = ft_strjoin(*bench_op_string, " rrb: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, rrb );
+		*bench_op_string = ft_strjoin(*bench_op_string, " rrr: ");
+		*bench_op_string = ft_strjoin(*bench_op_string, rrr );
+		*bench_op_string = ft_strjoin(*bench_op_string, "\n" );
 
 
-			free(rrb);
+		free(rrb);
 
 
-			free(rrr);
+		free(rrr);
 
 }
 
@@ -275,19 +261,13 @@ void fill_rank(t_stack * game_stack)
 void fill_game_stack(t_stack * game_stack, int * list_of_numbers, int length)
 
 {
-
-	// game_stack->list_of_operations = NULL;
 	game_stack->list_of_operations = ft_strdup("");
 	fill_stack_values(game_stack, list_of_numbers, length);
 
-	// fill_latest_cost(game_stack);
 	fill_rank(game_stack);
-	// return game_stack;
-	
 }
 
 void get_method_from_disorder(t_stack * game_stack){
-	// printf("computed disorder: %f", game_stack->computed_disorder);
 	if (game_stack->computed_disorder < 0.2){
 		game_stack->method = SIMPLE;
 	}else if (game_stack->computed_disorder < 0.5){
@@ -301,15 +281,12 @@ void get_method_from_disorder(t_stack * game_stack){
 void adaptive_start(t_stack * game_stack){
 	game_stack->adaptive_on = true;
 	if(game_stack->method == SIMPLE){
-		// printf("\n simple\n");
 		start_simple(game_stack);
 	}else if(game_stack->method == MEDIUM){
-		// printf("\n medium\n");
 		start_medium(game_stack);
 	}
 	else if(game_stack->method == COMPLEX){
 		radix_sort(game_stack);
-		// printf("\n complex\n");
 	}
 }
 
