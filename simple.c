@@ -16,17 +16,13 @@
 
 int simple_pb_one_chunk(t_stack * game_stack, int chunk_start, int chunk_end)
 {
-	// int size = get_stack_length(game_stack->a);
 	int moved = 0;
-	// printf("\n szie %d\n", size);
-	// printf("\n chunk_end %d\n", chunk_end);
 	int rank_at_top;
 	int total_to_push = chunk_end - chunk_start;
 
 	while(moved < total_to_push)
 	{
 		rank_at_top = get_rank_from_position(game_stack->a, 0);
-		// printf("\n rank_at_top %d\n", rank_at_top);
 		if(rank_at_top > chunk_end){
 			ra(game_stack);
 		}else{
@@ -35,7 +31,6 @@ int simple_pb_one_chunk(t_stack * game_stack, int chunk_start, int chunk_end)
 				rb(game_stack);
 			moved++;
 		}
-		// size = get_stack_length(game_stack->a);
 	}
 	return 0;
 }
@@ -70,14 +65,11 @@ void simple_push_stupidly_back_a(t_stack * game_stack){
 	int current_rank;
 	int position;
 	current_rank = get_stack_length(game_stack->b) - 1;
-	// int i = 0;
 	while(current_rank > -1){
 		   position = get_index_from_rank(game_stack->b, current_rank);
 
         if (position == -1)
         {
-            // printf("Error: rankalized index %d not found in stack B\n",
-                // current_rank);
             return;
         }
 
@@ -99,9 +91,6 @@ void simple_push_stupidly_back_a(t_stack * game_stack){
 
         pa(game_stack);
         current_rank--;
-
-
-	
 
 	}
 }

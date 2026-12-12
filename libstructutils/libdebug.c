@@ -1,6 +1,5 @@
 #include <stdlib.h>
 #include <stdio.h>
-// #include "test.h"
 #include "libfillstruct.h"
 #include "libfilterinput.h"
 #include "libfree.h"
@@ -8,18 +7,6 @@
 #include "../libft/libft.h"
 #include "../getters/libgetters.h"
 
-
-// int get_at_i_aschar(t_blob * blob, char * string, int n)
-// {
-// 	int i;
-// 	i = 0;
-// 	string = ft_strdup(" ");
-// 	while(i < n)
-// 	{
-// 		i++;
-// 		blob = blob->next;
-// 	}
-// }
 
 void display_state_output(t_stack * game_stack)
 {
@@ -36,8 +23,6 @@ void display_state_output(t_stack * game_stack)
 	if (size_b > size_a)  biggest = size_b;
 	while(i < biggest)
 	{
-		// get_at_i_aschar(game_stack->a, value_a, i);
-		// get_at_i_aschar(game_stack->b, value_b, i);
 		if (i < size_a)
 			value_a = ft_itoa(get_value_from_index(game_stack->a, i));
 		else

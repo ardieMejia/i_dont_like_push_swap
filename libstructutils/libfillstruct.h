@@ -48,7 +48,6 @@ typedef struct s_stack
     struct s_blob *a;
     struct s_blob *b;
     char * list_of_operations;
-    // char * bench_string;
     bool bench;    
     bool adaptive_on;
     t_method method;
@@ -60,7 +59,7 @@ t_stack * init_stack();
     
 
 void fill_stack_values(t_stack* game_stack, int * list_of_numbers, int list_of_numbers_length );
-// void fill_latest_cost(t_stack * game_stack);
+
 
 
 

@@ -11,29 +11,8 @@
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"
-// #include "libpremethod/libpremethod.h"
 
 
-
-// int  push_2_to_b(Stack * game_stack){
-// 	int err = 0; 
-// 	int i = 0;
-// 	while (i < 2){		
-// 		err = pb(game_stack);
-// 		if(err)
-// 			return 1;
-// 		i++;
-// 	}	
-// 	return 0;
-// }
-
-
-
-
-
-// void simple_while_more_than_0(Stack * game_stack);
-// void simple_push_stupidly_back_a(Stack * game_stack);
-// void simple_push_all_chunks_to_b(Stack * game_stack);
 void start_medium(t_stack * game_stack)
 {
 		if(process_less_than_5(game_stack))
@@ -68,15 +47,10 @@ void push_current_upper_chunk_to_b(t_stack * game_stack, int lower, int upper)
 {
 	int size = get_stack_length(game_stack->a);
 	int rank_value_at_top;
-	// printf("\n upper %d\n", upper);
-	// printf("\n lower %d\n", lower);
 	while(size > 0){
 		rank_value_at_top = get_rank_from_position(game_stack->a, 0);
 		if (rank_value_at_top >= lower && rank_value_at_top <= upper){
-			// printf("\n gets pushed\n");
 			pb(game_stack);
-
-
 		}
 		else
 			ra(game_stack);
@@ -88,16 +62,10 @@ void push_current_upper_chunk_to_b(t_stack * game_stack, int lower, int upper)
 
 void push_back_to_descending(t_stack * game_stack, int lower, int upper){
 	int current_rank_value = upper;
-	// int current_position;
-
-
-	// printf("\n current lower %d\n", lower);
-
 
 	while(current_rank_value > lower){
 		if (get_index_from_rank(game_stack->b, current_rank_value) < 0)
 			return;
-		// printf("\n curent rank value %d\n", current_rank_value);
 		if (get_index_from_rank(game_stack->b, current_rank_value) < get_stack_length(game_stack->b) / 2){			
 			while(get_index_from_rank(game_stack->b, current_rank_value) != 0)
 				rb(game_stack);
