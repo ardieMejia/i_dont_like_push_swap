@@ -6,16 +6,14 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:21:00 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 23:21:19 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:28:40 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
 #include "../libft/libft.h"
-#include "../libstructutils/libfillstruct.h"
-#include "../libstructutils/libfilterinput.h"
-#include "../libstructutils/libfree.h"
+#include "../libstructutils/libstructutils.h"
 #include "../getters/libgetters.h"
 
 int	rra(t_stack *game_stack)

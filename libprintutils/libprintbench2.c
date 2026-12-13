@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:08:55 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 23:40:27 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:30:27 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 #include <stdio.h>
 #include <unistd.h>
 #include "../libft/libft.h"
-#include "../libstructutils/libfillstruct.h"
-#include "../libstructutils/libfree.h"
+#include "../libstructutils/libstructutils.h"
 #include "libprintutils.h"
 
 void	count_assemble_operations_1(t_stack *game_stack, char **bench_str)

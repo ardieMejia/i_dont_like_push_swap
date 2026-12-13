@@ -6,18 +6,16 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:19:39 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 10:46:46 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:36:58 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft/libft.h"
-#include "libfillstruct.h"
-#include "libfilterinput.h"
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include "libstructutils.h"
 #include "../getters/libgetters.h"
-#include "libfree.h"
 
 int	contain_duplicates(int **list_of_numbers, int length)
 {

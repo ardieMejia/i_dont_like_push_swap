@@ -6,14 +6,13 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:56:00 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 22:57:58 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:27:37 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <limits.h>
-#include "../libstructutils/libfillstruct.h"
-#include "../libstructutils/libfilterinput.h"
+#include "../libstructutils/libstructutils.h"
 #include "libgetters.h"
 
 int	get_stack_length(t_blob *stack)

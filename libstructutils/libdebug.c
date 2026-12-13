@@ -6,16 +6,13 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:16:48 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 10:55:08 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:16:43 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "libfillstruct.h"
-#include "libfilterinput.h"
-#include "libfree.h"
-#include "libdebug.h"
+#include "libstructutils.h"
 #include "../libft/libft.h"
 #include "../getters/libgetters.h"
 

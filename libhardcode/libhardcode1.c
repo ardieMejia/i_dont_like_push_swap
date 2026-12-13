@@ -6,14 +6,12 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:10:14 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 10:44:10 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:28:18 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include "../libstructutils/libfillstruct.h"
-#include "../libstructutils/libfilterinput.h"
-#include "../libstructutils/libdebug.h"
+#include "../libstructutils/libstructutils.h"
 #include "../libhardcode/libhardcode.h"
 #include "../getters/libgetters.h"
 #include "../push_swap.h"

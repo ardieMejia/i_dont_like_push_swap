@@ -6,7 +6,7 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-/*   Updated: 2026/12/13 10:45:16 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:27:17 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,9 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
-#include "libstructutils/libfillstruct.h"
-#include "libstructutils/libfilterinput.h"
-#include "libstructutils/libdebug.h"
+#include "libstructutils/libstructutils.h"
 #include "getters/libgetters.h"
 #include "libft/libft.h"
-#include "libstructutils/libfree.h"
 #include "liboperations/liboperations.h"
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"

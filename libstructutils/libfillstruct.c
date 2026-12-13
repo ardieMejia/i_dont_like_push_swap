@@ -6,16 +6,14 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:17:47 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 10:49:47 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:16:43 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
 #include "../libft/libft.h"
-#include "libfillstruct.h"
-#include "libfilterinput.h"
-#include "libfree.h"
+#include "libstructutils.h"
 #include "../getters/libgetters.h"
 
 t_stack	*init_stack(void)
