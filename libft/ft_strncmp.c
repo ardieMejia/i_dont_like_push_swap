@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/03 13:56:54 by arwan             #+#    #+#             */
-/*   Updated: 2026/08/03 13:56:54 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 13:17:46 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,3 @@ int	ft_strncmp(const char *s1, const char *s2, size_t len)
 		return (*(str1 + n) - *(str2 + n));
 	return (0);
 }
-

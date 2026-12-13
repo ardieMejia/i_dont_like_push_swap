@@ -1,4 +1,14 @@
-
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   libprintbench3.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/13 12:17:13 by arwan             #+#    #+#             */
+/*   Updated: 2026/12/13 12:18:12 by arwan            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -8,10 +18,12 @@
 #include "../getters/libgetters.h"
 #include "libprintutils.h"
 
-void	compute_disorder_inner(t_stack *game_stack, int size, int *total_pairs, int *mistakes){
-	int i;
-	int j;
-	
+void	compute_disorder_inner(t_stack *game_stack, int size, int *total_pairs,
+		int *mistakes)
+{
+	int	i;
+	int	j;
+
 	i = 0;
 	j = 0;
 	while (i < size - 1)
@@ -21,19 +33,18 @@ void	compute_disorder_inner(t_stack *game_stack, int size, int *total_pairs, int
 		{
 			*total_pairs = *total_pairs + 1;
 			j++;
-			if (get_rank_from_position(game_stack->a, i) > get_rank_from_position(game_stack->a, j))
+			if (get_rank_from_position(game_stack->a,
+					i) > get_rank_from_position(game_stack->a, j))
 				*mistakes = *mistakes + 1;
 		}
 		i++;
-	}	
+	}
 }
-
 
 void	compute_disorder(t_stack *game_stack)
 {
 	int	mistakes;
 	int	total_pairs;
-
 	int	size;
 
 	mistakes = 0;

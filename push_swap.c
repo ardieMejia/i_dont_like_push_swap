@@ -6,10 +6,9 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:56:54 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 12:04:31 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include <stdio.h>
 #include <unistd.h>
@@ -21,8 +20,6 @@
 #include "libhardcode/libhardcode.h"
 #include "push_swap.h"
 #include "libprintutils/libprintutils.h"
-
-
 
 void	get_method_from_disorder(t_stack *game_stack)
 {
@@ -54,10 +51,6 @@ void	adaptive_start(t_stack *game_stack)
 		radix_sort(game_stack);
 	}
 }
-
-
-
-
 
 int	select_method(t_stack *game_stack)
 {
@@ -94,8 +87,6 @@ void	run_sort(t_stack *game_stack, int *list_of_numbers, int count)
 	if (game_stack->bench)
 		create_display_bench_string(game_stack);
 }
-
-
 
 int	main(int argc, char **argv)
 {
