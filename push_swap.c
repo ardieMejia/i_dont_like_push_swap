@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:29:38 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:56:54 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,24 +19,8 @@
 #include "getters/libgetters.h"
 #include "libft/libft.h"
 #include "libhardcode/libhardcode.h"
-#include "libprintutils/libprintutils.h"
 #include "push_swap.h"
-
-
-
-
-
-
-
-
-
-
-
-
-void	display_stack_operations(char *list_of_operations)
-{
-	write(1, list_of_operations, ft_strlen(list_of_operations));
-}
+#include "libprintutils/libprintutils.h"
 
 
 
@@ -71,43 +55,9 @@ void	adaptive_start(t_stack *game_stack)
 	}
 }
 
-void	compute_disorder_inner(t_stack *game_stack, int size, int *total_pairs, int *mistakes){
-	int i;
-	int j;
-	
-	i = 0;
-	j = 0;
-	while (i < size - 1)
-	{
-		j = i;
-		while (j < size - 1)
-		{
-			*total_pairs = *total_pairs + 1;
-			j++;
-			if (get_rank_from_position(game_stack->a, i) > get_rank_from_position(game_stack->a, j))
-				*mistakes = *mistakes + 1;
-		}
-		i++;
-	}	
-}
 
 
 
-void	compute_disorder(t_stack *game_stack)
-{
-	int	mistakes;
-	int	total_pairs;
-
-	int	size;
-
-	mistakes = 0;
-	total_pairs = 0;
-	size = get_stack_length(game_stack->a);
-	compute_disorder_inner(game_stack, size, &total_pairs, &mistakes);
-	game_stack->computed_disorder = (float)mistakes / (float)total_pairs;
-	if (size == 1)
-		game_stack->computed_disorder = 0.0;
-}
 
 int	select_method(t_stack *game_stack)
 {

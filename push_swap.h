@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:41:23 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/12 22:41:41 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/13 11:55:21 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void push_back_to_descending(t_stack * game_stack, int lower, int upper);
 void base_swap(int * a, int * b);
 void display_stack_operations(char * list_of_operations);
 void fill_rank(t_stack * game_stack);
-t_stack * create_game_stack(int * list_of_numbers, int length);
+
 
 void radix_sort(t_stack *game_stack);
 int	get_max_bit(int	size);
