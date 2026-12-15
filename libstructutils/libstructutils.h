@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:34:14 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:34:22 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/15 16:24:02 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -20,8 +20,7 @@ typedef enum  s_method{
     SIMPLE,
     MEDIUM,
     COMPLEX,
-    ADAPTIVE,
-    BENCH
+    ADAPTIVE
 } t_method;
 
 typedef struct  s_op_count{
@@ -54,7 +53,7 @@ typedef struct s_stack
     struct s_blob *a;
     struct s_blob *b;
     char * list_of_operations;
-    bool bench;    
+    bool bench;
     bool adaptive_on;
     t_method method;
     t_op_count op_count;
@@ -72,7 +71,14 @@ void	fill_rank_inner(t_stack *game_stack, int size, int *temp_array);
 int contain_duplicates(int ** list_of_numbers, int length);
 int get_max_number(int ** list_of_numbers, int length);
 int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length);
-int is_valid_option_string(t_stack * game_stack, char * flag);
+void set_valid_bench_string(t_stack *game_stack, char *flag);
+int	is_valid_option_string(t_stack *game_stack, char **flags, int number_input_start);
+int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start);
+int is_valid_bench_string(t_stack * game_stack, char * flag, int *bench_set);
+	
+int has_duplicates(t_stack * game_stack, char ** argv, int number_input_start);
+int has_invalid_args(t_stack * game_stack, char ** argv, int number_input_start);
+
 int is_first_arg_number(int argc, char ** argv);
 int is_second_arg_number(int argc, char ** argv);		
 int process_first_arg_if_valid(t_stack * game_stack,int argc, char ** argv);

@@ -470,3 +470,19 @@ This can help organize B so that pushing the largest values back to A becomes mo
 * call graph in main()
 ** main()-> run_sort() -> fill_game_stack()->fill_rank() -> base_swap()
 ** main() -> run_sort create_display_bench_string() ->  assemble_string() ->  count_assemble_operations_1() 
+* Jalim or me can add this one:
+#+begin_src c
+
+  int    is_sorted(t_stack *a)
+  {
+      while (a && a->next)
+      {
+          if (a->value > a->next->value)
+              return (0);
+          a = a->next;
+      }
+      return (1);
+  }
+
+
+#+end_src

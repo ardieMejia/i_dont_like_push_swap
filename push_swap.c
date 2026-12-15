@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 12:04:31 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/15 13:29:18 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,6 @@ int	main(int argc, char **argv)
 	game_stack = init_stack();
 	if (!process_valid_input(game_stack, argc, argv, &number_input_start))
 	{
-		write(1, "Error\n", 6);
 		return (exit_clean(game_stack, NULL, 1));
 	}
 	if (argc - number_input_start == 0)
