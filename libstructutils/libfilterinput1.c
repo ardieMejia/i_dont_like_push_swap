@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:10:59 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/15 16:23:27 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 18:40:04 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,63 +74,50 @@ int	is_all_numbers(char **snipped_argv, int **list_of_numbers, int length)
 	return (1);
 }
 
-int has_duplicates(t_stack * game_stack, char ** argv, int number_input_start){
-	int i = 1;
-	int j = 1;
-	while(i < number_input_start){
-		while(j < number_input_start){
+int	has_duplicates(t_stack *game_stack, char **argv, int number_input_start)
+{
+	int	i;
+	int	j;
+
+	i = 1;
+	j = 1;
+	while (i < number_input_start)
+	{
+		while (j < number_input_start)
+		{
 			if (i != j && !ft_strncmp(argv[i], argv[j], ft_strlen(argv[i])))
-				return 1;
+				return (1);
 			j++;
 		}
 		i++;
 	}
-	return 0;
+	return (0);
 }
-
-/* int has_invalid_args(t_stack * game_stack, char ** argv, int number_input_start){ */
-/* 	int i = 1; */
-/* 	int j = 1; */
-
-/* 	int	is_valid_option_string(t_stack *game_stack, char *flag); */
-		
-/* 	while(i < number_input_start){ */
-/* 		i++; */
-/* 	} */
-/* 	return 0; */
-/* } */
 
 int	process_valid_input(t_stack *game_stack, int argc, char **argv,
 		int *number_input_start)
 {
 	t_method	temp_method;
-	int method_set;
-	int bench_set;
-	int i;
+	int			method_set;
+	int			bench_set;
+	int			i;
 
 	temp_method = ADAPTIVE;
 	game_stack->bench = true;
 	if (argc == 1)
 		return (0);
 	i = 1;
-	while(i < argc){
+	while (i < argc)
+	{
 		if (ft_atoi(argv[i]) == 0 && !ft_isdigit(argv[i][0]))
 			(*number_input_start)++;
 		i++;
 	}
-	
-	/* has_duplicates() */
 	if (has_duplicates(game_stack, argv, *number_input_start))
 		return (0);
-
-	
 	if (!is_valid_option_string(game_stack, argv, *number_input_start))
-		return 0;
-	/* if (has_invalid_args(game_stack, argv, *number_input_start)) */
-
+		return (0);
 	if (!set_method_enum(game_stack, argv, *number_input_start))
-		return 0;
-	
-
+		return (0);
 	return (1);
 }

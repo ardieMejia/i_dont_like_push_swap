@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:34:14 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/15 16:24:02 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 19:16:27 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -79,8 +79,6 @@ int is_valid_bench_string(t_stack * game_stack, char * flag, int *bench_set);
 int has_duplicates(t_stack * game_stack, char ** argv, int number_input_start);
 int has_invalid_args(t_stack * game_stack, char ** argv, int number_input_start);
 
-int is_first_arg_number(int argc, char ** argv);
-int is_second_arg_number(int argc, char ** argv);		
 int process_first_arg_if_valid(t_stack * game_stack,int argc, char ** argv);
 int process_second_arg_if_valid(t_stack * game_stack, int argc, char ** argv);
 int process_valid_input(t_stack * game_stack, int argc, char ** argv, int * number_input_start);
