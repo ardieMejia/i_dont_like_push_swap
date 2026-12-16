@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:10:59 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 18:40:04 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:15:50 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,6 @@ int	process_valid_input(t_stack *game_stack, int argc, char **argv,
 	int			i;
 
 	temp_method = ADAPTIVE;
-	game_stack->bench = true;
 	if (argc == 1)
 		return (0);
 	i = 1;
@@ -118,6 +117,8 @@ int	process_valid_input(t_stack *game_stack, int argc, char **argv,
 	if (!is_valid_option_string(game_stack, argv, *number_input_start))
 		return (0);
 	if (!set_method_enum(game_stack, argv, *number_input_start))
+		return (0);
+	if (!set_bench(game_stack, argv, *number_input_start))
 		return (0);
 	return (1);
 }

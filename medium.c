@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:26:17 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 12:20:40 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:28:16 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ void	start_medium(t_stack *game_stack)
 	int	number_of_buckets;
 	int	chunk_size;
 
+	if (is_sorted (game_stack))
+		return ;
 	if (process_less_than_5(game_stack))
 		return ;
 	if (process_less_than_3(game_stack))

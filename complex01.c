@@ -6,7 +6,7 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-/*   Updated: 2026/12/13 11:27:17 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:29:24 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,11 +81,13 @@ void	radix_sort(t_stack *game_stack)
 	int	i;
 	int	size;
 
-	size = get_stack_length(game_stack->a);
+	if (is_sorted (game_stack))
+		return ;
 	if (process_less_than_5(game_stack))
 		return ;
 	if (process_less_than_3(game_stack))
 		return ;
+	size = get_stack_length(game_stack->a);
 	assign_indexes(game_stack);
 	max_bits = get_max_bit(size);
 	i = 0;

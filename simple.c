@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:41:33 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:29:48 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:28:51 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,10 +109,10 @@ void	simple_push_all_chunks_to_b(t_stack *game_stack)
 
 void	start_simple(t_stack *game_stack)
 {
-	if (process_less_than_5(game_stack))
-	{
+	if (is_sorted (game_stack))
 		return ;
-	}
+	if (process_less_than_5(game_stack))
+		return ;
 	if (process_less_than_3(game_stack))
 		return ;
 	simple_push_all_chunks_to_b(game_stack);

@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:16:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 19:16:27 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:26:12 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,30 +76,32 @@ int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start)
 	return (1);
 }
 
-int	is_valid_bench_string(t_stack *game_stack, char *flag, int *bench_set)
+int	parse_bench(char *flag)
 {
-	int	result;
+	if (!ft_strncmp(flag, "--bench", 8))
+		return (1);
+	return (-1);
+}
 
-	if (*bench_set == 1 && (ft_strncmp(flag, "--simple", 9) && ft_strncmp(flag,
-				"--medium", 9) && ft_strncmp(flag, "--complex", 10)
-			&& ft_strncmp(flag, "--adaptive", 11)))
-		return (0);
-	result = 1;
-	if (!ft_strncmp(flag, "--simple", 9) || !ft_strncmp(flag, "--medium", 9)
-		|| !ft_strncmp(flag, "--complex", 10) || !ft_strncmp(flag, "--adaptive",
-			11))
+int	set_bench(t_stack *game_stack, char **flags, int number_input_start)
+{
+	int	i;
+	int	parsed_b;
+	int	bench_set;
+
+	bench_set = 0;
+	i = 1;
+	while (i < number_input_start)
 	{
-		printf("\n we DONT got bench\n");
-		*bench_set = 0;
+		parsed_b = parse_bench(flags[i]);
+		if (parsed_b != -1)
+		{
+			if (bench_set == 1)
+				return (0);
+			game_stack->bench = true;
+			bench_set = 1;
+		}
+		i++;
 	}
-	else if (!ft_strncmp(flag, "--bench", 8))
-	{
-		printf("\n we got bench\n");
-		game_stack->bench = true;
-		*bench_set = 1;
-	}
-	else
-		result = 0;
-	printf("\n result %d\n", result);
-	return (result);
+	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 10:34:14 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 19:16:27 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/16 23:24:24 by arwan            ###   ########.fr       */
 /*                                                                            */
 /******************************************************************************/
 
@@ -44,7 +44,6 @@ typedef struct s_blob
     int value;
     int rank;
     struct s_blob * next;
-    struct s_blob * prev;
 
 }t_blob;
 
@@ -68,13 +67,17 @@ void	base_swap(int *a, int *b);
 void	fill_rank(t_stack *game_stack);
 void	fill_rank_inner(t_stack *game_stack, int size, int *temp_array);
 
+
+int	is_valid_option_string(t_stack *game_stack, char **flags, int number_input_start);
+int	parse_method(char *flag);
+int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start);
+int	parse_bench(char *flag);
+int	set_bench(t_stack *game_stack, char **flags, int number_input_start);
+
 int contain_duplicates(int ** list_of_numbers, int length);
-int get_max_number(int ** list_of_numbers, int length);
 int is_all_numbers(char ** snipped_argv, int ** list_of_numbers, int length);
 void set_valid_bench_string(t_stack *game_stack, char *flag);
-int	is_valid_option_string(t_stack *game_stack, char **flags, int number_input_start);
-int	set_method_enum(t_stack *game_stack, char **flags, int number_input_start);
-int is_valid_bench_string(t_stack * game_stack, char * flag, int *bench_set);
+int    is_sorted(t_stack *game_stack);
 	
 int has_duplicates(t_stack * game_stack, char ** argv, int number_input_start);
 int has_invalid_args(t_stack * game_stack, char ** argv, int number_input_start);
