@@ -6,7 +6,7 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 13:16:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 23:26:12 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 00:28:02 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,9 @@ int	is_valid_option_string(t_stack *game_stack, char **flags,
 	i = 1;
 	while (i < number_input_start)
 	{
-		if (!(!ft_strncmp(flags[i], "--simple", 9) || !ft_strncmp(flags[i],
-					"--medium", 9) || !ft_strncmp(flags[i], "--complex", 10)
+		if (!(!ft_strncmp(flags[i], "--simple", 9)
+				|| !ft_strncmp(flags[i], "--medium", 9)
+				|| !ft_strncmp(flags[i], "--complex", 10)
 				|| !ft_strncmp(flags[i], "--adaptive", 11)
 				|| !ft_strncmp(flags[i], "--bench", 8)))
 		{
