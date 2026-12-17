@@ -6,11 +6,10 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:35:10 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 20:04:10 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:20:37 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
@@ -109,8 +108,5 @@ int	main(int argc, char **argv)
 			- number_input_start))
 		return (exit_clean(game_stack, list_of_numbers, 1));
 	run_sort(game_stack, list_of_numbers, argc - number_input_start);
-#ifdef DEBUG
-	display_state_output(game_stack);
-#endif
 	return (exit_clean(game_stack, list_of_numbers, 0));
 }

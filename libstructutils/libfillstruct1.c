@@ -6,12 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:23:35 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 12:29:23 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:19:22 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include <stdio.h>
 #include "../libft/libft.h"
 #include "libstructutils.h"
 #include "../getters/libgetters.h"

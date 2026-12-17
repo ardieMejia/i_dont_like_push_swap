@@ -6,14 +6,13 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:24:16 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 11:17:20 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:20:15 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../libft/libft.h"
 #include "libstructutils.h"
 #include <stdlib.h>
-#include <stdio.h>
 #include "../getters/libgetters.h"
 
 void	free_split_string(char **split_string)
