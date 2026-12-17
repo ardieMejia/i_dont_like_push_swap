@@ -46,7 +46,7 @@ error:
 ```
 
 ### Work delegation;
-**arwan** - Wrote from scratch the simple and medium algorithm after some inspiration from ChatGPT. The code was written organically, ignoring structure at first. Also wrote the bench and operation string output. Structuring the general code only came later, which made it the last moments a lot of work, trying to make norminette stop complaining. 
+**arwan** - Wrote from scratch the simple and medium algorithm after some inspiration from AI. The code was written organically, ignoring structure at first, hence some of the libraries doesnt seem well organized. Also wrote the bench and operation string output. Structuring the general code only came later, which made stopping norminette from complaining quite time consuming. 
 
-**jalim** - the 8 operations and the complex (radix sort). Also did lots of tests, that kept constant feedback Ardie, to make sure he could write his tests that made his coding more comfortable. 
+**jalim** - Did all the 8 operations and the complex (radix sort). Initially disagreed with the main game struct as a whole, so decided to hand most of the struct (and its properties like bench boolean) to Ardie. We both also disagreed with the way strings of operations and bench statistics would be printed. Jalim would do it much simpler, by printing with write() function immediate after each operation. But after a small disagreement, decided to let Ardie handle the strings with "joining" operations. The bench string would also be compiled first. Since write() operations are expensive system calls, this would make write() operations lighter. 
 
