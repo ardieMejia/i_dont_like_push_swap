@@ -6,11 +6,10 @@
 /*   By: jalim <jalim@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/01 10:48:32 by jalim             #+#    #+#             */
-/*   Updated: 2026/12/16 23:29:24 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:17:34 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>

@@ -6,12 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:17:23 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/17 10:54:52 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:17:59 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include <stdio.h>
 #include "../libft/libft.h"
 #include "../libstructutils/libstructutils.h"
 #include "../getters/libgetters.h"
@@ -117,24 +116,6 @@ int	sa(t_stack *game_stack)
 	game_stack->list_of_operations = ft_strjoin(game_stack->list_of_operations,
 			"sa\n");
 	game_stack->op_count.sa += 1;
-	game_stack->op_count.total += 1;
-	new_head = NULL;
-	return (0);
-}
-
-int	sb(t_stack *game_stack)
-{
-	t_blob	*new_head;
-
-	if (get_stack_length(game_stack->b) < 2)
-		return (1);
-	new_head = game_stack->a->next;
-	game_stack->b->next = new_head->next;
-	new_head->next = game_stack->b;
-	game_stack->b = new_head;
-	game_stack->list_of_operations = ft_strjoin(game_stack->list_of_operations,
-			"sb\n");
-	game_stack->op_count.sb += 1;
 	game_stack->op_count.total += 1;
 	new_head = NULL;
 	return (0);

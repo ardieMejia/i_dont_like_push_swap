@@ -6,12 +6,11 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 12:17:13 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/13 12:18:12 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:18:55 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdlib.h>
-#include <stdio.h>
 #include <unistd.h>
 #include "../libft/libft.h"
 #include "../libstructutils/libstructutils.h"

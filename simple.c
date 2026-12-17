@@ -6,11 +6,10 @@
 /*   By: arwan <arwan@student.42kl.edu.my>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 22:41:33 by arwan             #+#    #+#             */
-/*   Updated: 2026/12/16 23:28:51 by arwan            ###   ########.fr       */
+/*   Updated: 2026/12/17 11:21:16 by arwan            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
